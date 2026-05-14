@@ -1,0 +1,35 @@
+@model Examwweb_NguyenTrongVu.Models.DiaNhac
+
+@{
+    ViewData["Title"] = "Xóa Đĩa Nhạc";
+}
+
+<h2>Xóa Đĩa Nhạc</h2>
+
+<hr />
+
+<h3>Bạn có chắc chắn muốn xóa đĩa nhạc này?</h3>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Tựa CD</dt>
+        <dd class="col-sm-9">@Model.TuaCD</dd>
+
+        <dt class="col-sm-3">Nghệ sĩ</dt>
+        <dd class="col-sm-9">@Model.NgheSi</dd>
+
+        <dt class="col-sm-3">Thể loại</dt>
+        <dd class="col-sm-9">@(Model.TrongNuoc ? "Việt Nam" : "Nước ngoài")</dd>
+
+        <dt class="col-sm-3">Giá bán</dt>
+        <dd class="col-sm-9">@Model.GiaBan.ToString("N0") VNĐ</dd>
+
+        <dt class="col-sm-3">Số lượng</dt>
+        <dd class="col-sm-9">@Model.SoLuong</dd>
+    </dl>
+</div>
+
+<form asp-action="DeleteConfirmed" asp-route-id="@Model.Id">
+    <input type="submit" value="Xóa" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

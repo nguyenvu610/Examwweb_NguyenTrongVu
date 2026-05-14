@@ -1,0 +1,59 @@
+@model Examwweb_NguyenTrongVu.Models.DiaNhac
+
+@{
+    ViewData["Title"] = "Thêm mới Đĩa Nhạc";
+}
+
+<h2>Thêm mới Đĩa Nhạc</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Add">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="TuaCD" class="control-label">Tựa đề</label>
+                <input asp-for="TuaCD" class="form-control" />
+                <span asp-validation-for="TuaCD" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NgheSi" class="control-label">Nghệ sĩ</label>
+                <input asp-for="NgheSi" class="form-control" />
+                <span asp-validation-for="NgheSi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TrongNuoc" class="control-label">Thể loại</label>
+                <div>
+                    <input type="radio" asp-for="TrongNuoc" value="true" checked /> Việt Nam
+                    <input type="radio" asp-for="TrongNuoc" value="false" /> Nước ngoài
+                </div>
+                <span asp-validation-for="TrongNuoc" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GiaBan" class="control-label">Giá bán</label>
+                <input asp-for="GiaBan" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="GiaBan" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SoLuong" class="control-label">Số lượng</label>
+                <input asp-for="SoLuong" class="form-control" type="number" />
+                <span asp-validation-for="SoLuong" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Lưu" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
